@@ -1,0 +1,5 @@
+{
+  "name": "Amani Health Center",
+  "description": "A professional mental health and holistic treatment facility website focused on calm authority, warm professionalism, and healing.",
+  "requestFramePermissions": ["geolocation"]
+}

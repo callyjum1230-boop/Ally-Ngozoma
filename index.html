@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Amani Health Center | Compassionate Mental Health Treatment in Tanzania</title>
+  <meta name="description" content="Amani Health Center offers evidence-based mental health treatment, addiction recovery, and family therapy in Dodoma, RQQ6+P7. Call 24 Hours Available: 0684796373.">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Amani Health Center | Compassionate Mental Health Treatment">
+  <meta property="og:description" content="Evidence-based mental health treatment and holistic wellness in Dodoma, RQQ6+P7.">
+  <meta property="og:image" content="https://picsum.photos/seed/amani/1200/630">
+  <meta property="og:url" content="https://amanihealthcenter.com">
+  <meta property="og:type" content="website">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Amani Health Center">
+  <meta name="twitter:description" content="Compassionate mental health treatment in Tanzania.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="src/index.css">
+  <meta name="theme-color" content="#1B6B72">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "Amani Health Center",
+    "alternateName": "Amani Health",
+    "url": "https://amanihealthcenter.com",
+    "logo": "https://amanihealthcenter.com/logo.png",
+    "telephone": "0684796373",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "RQQ6+P7",
+      "addressLocality": "Dodoma",
+      "addressCountry": "TZ"
+    },
+    "openingHours": "Mo-Su 00:00-23:59",
+    "medicalSpecialty": ["Psychiatry", "AddictionMedicine", "MentalHealth"]
+  }
+  </script>
+
+  <style>
+    /* Background Watermark */
+    .background-watermark {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('/amani-center-bg.jpg') center/cover no-repeat;
+      opacity: 0.08; /* Slightly more visible but still subtle */
+      filter: grayscale(100%) brightness(1.1);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Scroll Progress Indicator */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--primary);
+      z-index: 9999;
+      transition: width 0.1s ease;
+    }
+
+    /* Crisis Bar */
+    #crisis-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      background-color: var(--crisis);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 40px;
+      text-align: center;
+    }
+
+    #crisis-bar a {
+      color: white;
+      text-decoration: underline;
+      margin: 0 5px;
+      transition: color 0.2s;
+    }
+
+    #crisis-bar a:hover {
+      color: #FFF9C4;
+    }
+
+    #crisis-bar .close-crisis {
+      position: absolute;
+      right: 15px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    /* Main Nav */
+    #main-nav {
+      position: fixed;
+      top: 44px;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-xl);
+      z-index: 999;
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    body:not(.has-crisis-bar) #main-nav {
+      top: 0;
+    }
+
+    #main-nav.scrolled {
+      background: white;
+      color: var(--charcoal);
+      height: 70px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-logo .brand-name {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .nav-logo .brand-sub {
+      font-family: var(--f-body);
+      font-weight: 300;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--charcoal);
+    }
+
+    #main-nav.scrolled .brand-sub {
+      color: #666;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-lg);
+    }
+
+    .nav-links a {
+      font-family: var(--f-body);
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .nav-actions .btn-secondary {
+      padding: 0.5rem 1.2rem;
+      font-size: 12px;
+    }
+
+    .nav-actions .btn-primary {
+      padding: 0.5rem 1.2rem;
+      font-size: 12px;
+    }
+
+    /* Mobile Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      width: 30px;
+      height: 2px;
+      background-color: currentColor;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    #mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transform: translateX(100%);
+      transition: transform 0.5s ease;
+    }
+
+    #mobile-menu.active {
+      transform: translateX(0);
+    }
+
+    .mobile-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .mobile-links a {
+      font-family: var(--f-display);
+      font-size: 2.5rem;
+      color: var(--primary);
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    #mobile-menu.active .mobile-links a {
+      animation: fadeSlideUp 0.5s forwards;
+    }
+
+    .mobile-socials {
+      margin-top: var(--space-2xl);
+      display: flex;
+      gap: var(--space-md);
+      font-size: 14px;
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      background-color: var(--ivory);
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 60%;
+      height: 80%;
+      background-color: var(--primary);
+      opacity: 0.08;
+      clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      background: radial-gradient(circle at bottom, var(--ivory), transparent);
+      z-index: 1;
+    }
+
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-xl);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      margin-top: var(--space-md);
+      font-size: 4rem;
+      line-height: 1.1;
+    }
+
+    .hero-content h1 span {
+      display: block;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s forwards;
+    }
+
+    .hero-content h1 span:nth-child(2) { animation-delay: 0.2s; }
+    .hero-content h1 span:nth-child(3) { animation-delay: 0.4s; }
+
+    .hero-content .section-subtitle {
+      margin: var(--space-md) 0 var(--space-lg);
+      opacity: 0;
+      animation: fadeSlideUp 0.8s forwards;
+      animation-delay: 0.6s;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: var(--space-md);
+      align-items: center;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s forwards;
+      animation-delay: 0.9s;
+    }
+
+    .hero-trust-micro {
+      margin-top: var(--space-md);
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: breathe 4s infinite ease-in-out;
+    }
+
+    /* CSS Art: Person in Peaceful Rest */
+    .peaceful-person {
+      position: relative;
+      width: 200px;
+      height: 300px;
+    }
+
+    .person-head {
+      width: 60px;
+      height: 60px;
+      background: var(--sand);
+      border-radius: 50%;
+      margin: 0 auto;
+    }
+
+    .person-body {
+      width: 100px;
+      height: 140px;
+      background: var(--sage);
+      border-radius: 50px 50px 20px 20px;
+      margin: 10px auto;
+    }
+
+    .person-arm {
+      position: absolute;
+      width: 30px;
+      height: 80px;
+      background: var(--primary);
+      border-radius: 15px;
+      top: 80px;
+    }
+
+    .person-arm.left { left: 20px; transform: rotate(20deg); }
+    .person-arm.right { right: 20px; transform: rotate(-20deg); }
+
+    .person-legs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .person-leg {
+      width: 35px;
+      height: 100px;
+      background: var(--sand);
+      border-radius: 15px;
+      transform-origin: top;
+    }
+
+    /* Trust Badge Strip */
+    .trust-badge-strip {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-3xl);
+      opacity: 0;
+      animation: fadeSlideUp 0.8s forwards;
+      animation-delay: 1.2s;
+    }
+
+    .trust-badge {
+      flex: 1;
+      background: white;
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .trust-badge .icon {
+      font-size: 2rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .trust-badge .title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+    }
+
+    .trust-badge .subtitle {
+      font-weight: 300;
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    .pulse-gold {
+      color: var(--gold);
+      font-weight: 700;
+      animation: breathe 2s infinite;
+    }
+
+    /* Programs Section */
+    #programs {
+      padding: var(--space-3xl) 0;
+      background: white;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .program-card {
+      position: relative;
+      border-top: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .program-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-strong);
+      border-top-color: var(--gold);
+    }
+
+    .program-tag {
+      position: absolute;
+      top: -12px;
+      right: var(--space-md);
+      background: var(--sage);
+      color: white;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .program-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(27, 107, 114, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: var(--space-md);
+    }
+
+    .program-card h3 {
+      font-family: var(--f-display);
+      font-size: 1.5rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .program-card p {
+      font-size: 0.95rem;
+      color: #555;
+      flex-grow: 1;
+      margin-bottom: var(--space-md);
+    }
+
+    .learn-more {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap 0.3s;
+    }
+
+    .learn-more:hover {
+      gap: 10px;
+    }
+
+    .program-details {
+      display: none;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(0,0,0,0.05);
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .program-details.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .cta-banner {
+      margin-top: var(--space-3xl);
+      background: var(--primary);
+      color: white;
+      padding: var(--space-2xl);
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+
+    .cta-banner h3 {
+      font-family: var(--f-display);
+      font-size: 2rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .cta-banner .btn-white {
+      background: white;
+      color: var(--primary);
+      margin-top: var(--space-md);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1024px) {
+      .programs-grid { grid-template-columns: repeat(2, 1fr); }
+      #main-nav { padding: 0 var(--space-lg); }
+    }
+
+    @media (max-width: 768px) {
+      #main-nav { padding: 0 var(--space-md); }
+      .nav-links { display: none; }
+      .nav-actions { display: none; }
+      .hamburger { display: flex; }
+      .hero-container { grid-template-columns: 1fr; text-align: center; }
+      .hero-illustration { order: -1; margin-bottom: var(--space-lg); }
+      .hero-cta-row { justify-content: center; flex-direction: column; }
+      .hero-content h1 { font-size: 2.8rem; }
+      .trust-badge-strip { flex-wrap: wrap; }
+      .trust-badge { min-width: 45%; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 2.4rem; }
+      .hero-cta-row .btn-primary, .hero-cta-row .btn-secondary { width: 100%; height: 52px; font-size: 16px; }
+      .programs-grid { grid-template-columns: 1fr; }
+      .trust-badge { min-width: 100%; }
+    }
+
+    /* Mobile Sticky CTA */
+    #mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: white;
+      z-index: 999;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 480px) {
+      #mobile-sticky-cta { display: flex; }
+      body { padding-bottom: 60px; }
+    }
+
+    .mobile-cta-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .mobile-cta-btn.call { background: var(--primary); color: white; }
+    .mobile-cta-btn.help { background: var(--gold); color: var(--charcoal); }
+
+  </style>
+</head>
+<body class="has-crisis-bar">
+  <!-- Background Watermark -->
+  <div class="background-watermark"></div>
+  <div id="scroll-progress"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Crisis Bar -->
+  <div id="crisis-bar">
+    <span>🆘 If you are in crisis, call our helpline (24 Hours Available): <a href="tel:0684796373">0684796373</a> | <a href="#contact" data-trigger="chat">Chat Now</a> | <a href="sms:0684796373?body=HELP">Text "HELP" to 0684796373</a></span>
+    <button class="close-crisis" aria-label="Dismiss crisis bar">✕</button>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="main-nav">
+    <div class="nav-logo">
+      <span class="brand-name">Amani</span>
+      <span class="brand-sub">Health Center</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#programs">Our Programs</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#team">Meet Our Team</a>
+      <a href="#trust">Success Stories</a>
+      <a href="#insurance">Insurance & Cost</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="#insurance" class="btn-secondary">VERIFY INSURANCE</a>
+      <a href="#contact" class="btn-primary">GET HELP NOW</a>
+    </div>
+
+    <div class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu">
+    <div class="mobile-links">
+      <a href="#programs" style="animation-delay: 0.1s">Our Programs</a>
+      <a href="#how-it-works" style="animation-delay: 0.2s">How It Works</a>
+      <a href="#team" style="animation-delay: 0.3s">Meet Our Team</a>
+      <a href="#trust" style="animation-delay: 0.4s">Success Stories</a>
+      <a href="#insurance" style="animation-delay: 0.5s">Insurance & Cost</a>
+      <a href="#contact" style="animation-delay: 0.6s">Contact Us</a>
+    </div>
+    <div class="mobile-socials">
+      <a href="#contact">Facebook</a> | <a href="https://www.instagram.com/amanihealthcentre/" target="_blank">Instagram</a> | <a href="https://wa.me/255684796373">WhatsApp</a>
+    </div>
+  </div>
+
+  <main id="main-content" role="main">
+    <!-- Hero Section -->
+    <section id="hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="section-label">YOUR HEALING BEGINS HERE</span>
+          <h1>
+            <span>You Deserve</span>
+            <span>to Feel Whole</span>
+            <span>Again.</span>
+          </h1>
+          <p class="section-subtitle">
+            Amani Health Center offers compassionate, evidence-based mental health treatment. We help individuals and families find lasting peace — in a safe, judgment-free space.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn-primary">BOOK A FREE CONSULTATION</a>
+            <a href="tel:0684796373" class="btn-secondary">Call Us: 0684796373</a>
+          </div>
+          <div class="hero-trust-micro">
+            ✓ Confidential  ·  ✓ Insurance Accepted  ·  ✓ Same-Week Appointments Available
+          </div>
+
+          <!-- Trust Badge Strip -->
+          <div class="trust-badge-strip">
+            <div class="trust-badge">
+              <span class="icon">🏥</span>
+              <span class="title">Licensed Facility</span>
+              <span class="subtitle">Ministry of Health Certified</span>
+            </div>
+            <div class="trust-badge">
+              <span class="icon">👨‍⚕️</span>
+              <span class="title">Board-Certified Clinicians</span>
+              <span class="subtitle">Expert Medical Team</span>
+            </div>
+            <div class="trust-badge">
+              <span class="icon">🔒</span>
+              <span class="title">100% Confidential</span>
+              <span class="subtitle">HIPAA Protected Care</span>
+            </div>
+            <div class="trust-badge">
+              <span class="icon">🟢</span>
+              <span class="title">Accepting New Patients</span>
+              <span class="subtitle pulse-gold">3 Spots This Week</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-illustration">
+          <div class="peaceful-person" aria-label="Person in peaceful rest">
+            <div class="person-head"></div>
+            <div class="person-body"></div>
+            <div class="person-arm left"></div>
+            <div class="person-arm right"></div>
+            <div class="person-legs">
+              <div class="person-leg"></div>
+              <div class="person-leg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs">
+      <div class="container">
+        <div style="text-align: center;">
+          <span class="section-label">EVIDENCE-BASED TREATMENT</span>
+          <h2 class="section-title">Programs Designed Around You</h2>
+          <p class="section-subtitle" style="margin: 0 auto var(--space-lg);">Every path to healing is different. Our specialized programs meet you exactly where you are.</p>
+          <div class="divider-leaf">
+            <div class="divider-leaf-shape"></div>
+          </div>
+        </div>
+
+        <div class="programs-grid">
+          <!-- Card 1 -->
+          <div class="card program-card">
+            <span class="program-tag">Most Comprehensive</span>
+            <div class="program-icon">🏠</div>
+            <h3>Residential Treatment</h3>
+            <p>24 Hours Available structured care in a peaceful, supportive environment. Our most intensive program for those who need full immersion in recovery.</p>
+            <div class="program-details">
+              <p>Our residential program provides a sanctuary for deep healing. Includes:</p>
+              <ul style="list-style: disc; margin-left: 20px; margin-bottom: 10px;">
+                <li>24/7 medical supervision and support</li>
+                <li>Individual and group therapy daily</li>
+                <li>Holistic activities (Yoga, Meditation, Art Therapy)</li>
+                <li>Nutritious, chef-prepared meals</li>
+              </ul>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <a href="#contact" class="btn-primary" style="flex: 1; font-size: 12px; padding: 8px 16px;">Inquire About Admission</a>
+                <a href="tel:0684796373" class="btn-secondary" style="flex: 1; font-size: 12px; padding: 8px 16px; border-color: var(--primary); color: var(--primary);">📞 Call Now</a>
+              </div>
+            </div>
+            <button class="learn-more read-more-program">Read More →</button>
+          </div>
+          <!-- Card 2 -->
+          <div class="card program-card">
+            <span class="program-tag">Most Flexible</span>
+            <div class="program-icon">🗓️</div>
+            <h3>Outpatient Programs</h3>
+            <p>Flexible therapy sessions designed around your life. Individual, group, and family sessions available weekly.</p>
+            <div class="program-details">
+              <p>Maintain your daily responsibilities while receiving expert care. Features:</p>
+              <ul style="list-style: disc; margin-left: 20px; margin-bottom: 10px;">
+                <li>Evening and weekend sessions available</li>
+                <li>Evidence-based CBT and DBT groups</li>
+                <li>Personalized treatment planning</li>
+                <li>Relapse prevention workshops</li>
+              </ul>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <a href="#contact" class="btn-primary" style="flex: 1; font-size: 12px; padding: 8px 16px;">Schedule Assessment</a>
+                <a href="tel:0684796373" class="btn-secondary" style="flex: 1; font-size: 12px; padding: 8px 16px; border-color: var(--primary); color: var(--primary);">📞 Call Now</a>
+              </div>
+            </div>
+            <button class="learn-more read-more-program">Read More →</button>
+          </div>
+          <!-- Card 3 -->
+          <div class="card program-card">
+            <span class="program-tag">Specialized Care</span>
+            <div class="program-icon">🧠</div>
+            <h3>Dual Diagnosis Treatment</h3>
+            <p>Specialized care for those facing both mental health conditions and substance use disorders simultaneously.</p>
+            <div class="program-details">
+              <p>We treat the whole person, addressing co-occurring disorders together. Includes:</p>
+              <ul style="list-style: disc; margin-left: 20px; margin-bottom: 10px;">
+                <li>Integrated psychiatric and addiction care</li>
+                <li>Medication management</li>
+                <li>Specialized trauma-informed approach</li>
+                <li>Family education on dual diagnosis</li>
+              </ul>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <a href="#contact" class="btn-primary" style="flex: 1; font-size: 12px; padding: 8px 16px;">Get Expert Help</a>
+                <a href="tel:0684796373" class="btn-secondary" style="flex: 1; font-size: 12px; padding: 8px 16px; border-color: var(--primary); color: var(--primary);">📞 Call Now</a>
+              </div>
+            </div>
+            <button class="learn-more read-more-program">Read More →</button>
+          </div>
+          <!-- Card 4 -->
+          <div class="card program-card">
+            <span class="program-tag">Trauma-Informed</span>
+            <div class="program-icon">💛</div>
+            <h3>Trauma Recovery</h3>
+            <p>EMDR, somatic therapy, and trauma-focused CBT delivered by certified trauma specialists in a safe container.</p>
+            <div class="program-details">
+              <p>Healing from the past to reclaim your future. Our trauma program offers:</p>
+              <ul style="list-style: disc; margin-left: 20px; margin-bottom: 10px;">
+                <li>EMDR (Eye Movement Desensitization and Reprocessing)</li>
+                <li>Somatic Experiencing techniques</li>
+                <li>Safe, regulated environment for processing</li>
+                <li>Trauma-sensitive yoga and mindfulness</li>
+              </ul>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <a href="#contact" class="btn-primary" style="flex: 1; font-size: 12px; padding: 8px 16px;">Speak to a Specialist</a>
+                <a href="tel:0684796373" class="btn-secondary" style="flex: 1; font-size: 12px; padding: 8px 16px; border-color: var(--primary); color: var(--primary);">📞 Call Now</a>
+              </div>
+            </div>
+            <button class="learn-more read-more-program">Read More →</button>
+          </div>
+          <!-- Card 5 -->
+          <div class="card program-card">
+            <span class="program-tag">For Loved Ones</span>
+            <div class="program-icon">👨‍👩‍👧</div>
+            <h3>Family Healing Program</h3>
+            <p>Addiction and mental illness affect the whole family. We provide education, therapy, and support for everyone who loves someone in treatment.</p>
+            <div class="program-details">
+              <p>Healing relationships and building a supportive home environment. Includes:</p>
+              <ul style="list-style: disc; margin-left: 20px; margin-bottom: 10px;">
+                <li>Multi-family support groups</li>
+                <li>Couples and family therapy sessions</li>
+                <li>Boundaries and communication workshops</li>
+                <li>Education on the science of addiction</li>
+              </ul>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <a href="#contact" class="btn-primary" style="flex: 1; font-size: 12px; padding: 8px 16px;">Support My Family</a>
+                <a href="tel:0684796373" class="btn-secondary" style="flex: 1; font-size: 12px; padding: 8px 16px; border-color: var(--primary); color: var(--primary);">📞 Call Now</a>
+              </div>
+            </div>
+            <button class="learn-more read-more-program">Read More →</button>
+          </div>
+          <!-- Card 6 -->
+          <div class="card program-card">
+            <span class="program-tag">Long-Term Recovery</span>
+            <div class="program-icon">🌱</div>
+            <h3>Aftercare & Alumni Support</h3>
+            <p>Recovery doesn't end at discharge. Our aftercare program provides ongoing community, check-ins, and relapse prevention planning.</p>
+            <div class="program-details">
+              <p>A lifelong commitment to your wellness. Our alumni program offers:</p>
+              <ul style="list-style: disc; margin-left: 20px; margin-bottom: 10px;">
+                <li>Weekly alumni support meetings</li>
+                <li>Monthly community events and outings</li>
+                <li>Ongoing access to clinical resources</li>
+                <li>Peer mentorship opportunities</li>
+              </ul>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <a href="#contact" class="btn-primary" style="flex: 1; font-size: 12px; padding: 8px 16px;">Join Our Community</a>
+                <a href="tel:0684796373" class="btn-secondary" style="flex: 1; font-size: 12px; padding: 8px 16px; border-color: var(--primary); color: var(--primary);">📞 Call Now</a>
+              </div>
+            </div>
+            <button class="learn-more read-more-program">Read More →</button>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <h3>Not sure which program is right for you?</h3>
+          <p>Our admissions team will guide you — free, confidential, no commitment.</p>
+          <a href="#contact" class="btn-primary btn-white">SPEAK WITH AN ADMISSIONS COUNSELOR</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" style="background-color: var(--sand); padding: var(--space-3xl) 0;">
+      <div class="container">
+        <div style="text-align: center;">
+          <span class="section-label">THE ADMISSIONS PROCESS</span>
+          <h2 class="section-title">Starting Treatment Is Simpler Than You Think</h2>
+          <p class="section-subtitle" style="margin: 0 auto var(--space-lg);">We handle everything. Your only job is to make one call.</p>
+        </div>
+
+        <div class="process-timeline">
+          <div class="timeline-line"></div>
+          <div class="process-steps">
+            <!-- Step 1 -->
+            <div class="process-step" data-step="1">
+              <div class="step-number">01</div>
+              <div class="step-content">
+                <h3>Reach Out</h3>
+                <p>Call, text, or fill out our form — anytime, day or night. A real person answers, not a voicemail.</p>
+                <div class="step-accordion">
+                  <p>Our team is available 24 Hours Available to listen to your story and provide immediate guidance. Whether you're in crisis or just starting to explore options, we're here for you.</p>
+                  <a href="#contact" class="learn-more">This Is My Situation →</a>
+                </div>
+              </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="process-step" data-step="2">
+              <div class="step-number">02</div>
+              <div class="step-content">
+                <h3>Free Assessment</h3>
+                <p>A licensed clinician conducts a confidential needs assessment — by phone or in-person. No cost, no obligation.</p>
+                <div class="step-accordion">
+                  <p>We'll discuss your history, current challenges, and goals to determine the best level of care. This helps us ensure Amani is the right fit for your journey.</p>
+                  <a href="#contact" class="learn-more">This Is My Situation →</a>
+                </div>
+              </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="process-step" data-step="3">
+              <div class="step-number">03</div>
+              <div class="step-content">
+                <h3>Insurance Verified</h3>
+                <p>We handle insurance verification and explain your costs clearly before any commitment is made.</p>
+                <div class="step-accordion">
+                  <p>Our financial team works directly with your provider to maximize your benefits. We believe in total transparency regarding costs from day one.</p>
+                  <a href="#contact" class="learn-more">This Is My Situation →</a>
+                </div>
+              </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="process-step" data-step="4">
+              <div class="step-number">04</div>
+              <div class="step-content">
+                <h3>Personalized Plan</h3>
+                <p>Your clinical team creates a treatment plan tailored entirely to your history, goals, and needs.</p>
+                <div class="step-accordion">
+                  <p>No two recovery paths are the same. We combine various evidence-based modalities to create a holistic plan that addresses your mind, body, and spirit.</p>
+                  <a href="#contact" class="learn-more">This Is My Situation →</a>
+                </div>
+              </div>
+            </div>
+            <!-- Step 5 -->
+            <div class="process-step" data-step="5">
+              <div class="step-number">05</div>
+              <div class="step-content">
+                <h3>Begin Healing</h3>
+                <p>Arrive at Amani. Your care team welcomes you and your healing journey begins — surrounded by peace.</p>
+                <div class="step-accordion">
+                  <p>From the moment you step through our doors, you are part of the Amani family. We provide a safe container for you to do the deep work of healing.</p>
+                  <a href="#contact" class="learn-more">This Is My Situation →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reassurance-strip">
+          <div class="reassurance-col">
+            <span class="icon">⏱</span>
+            <h4>Same-Day Admissions Available</h4>
+            <p>We understand that when you're ready for help, every hour counts.</p>
+          </div>
+          <div class="reassurance-col">
+            <span class="icon">🔒</span>
+            <h4>HIPAA-Compliant Confidentiality</h4>
+            <p>Your privacy is our highest priority. Your journey is yours alone.</p>
+          </div>
+          <div class="reassurance-col">
+            <span class="icon">💳</span>
+            <h4>Most Insurance Plans Accepted</h4>
+            <p>We work with major providers to make treatment accessible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section id="trust">
+      <!-- Stats Strip -->
+      <div class="stats-strip">
+        <div class="container stats-container">
+          <div class="stat-item">
+            <span class="stat-number" data-target="94" data-suffix="%">0%</span>
+            <span class="stat-label">Client Satisfaction Rate</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="1200" data-suffix="+">0</span>
+            <span class="stat-label">Lives Transformed</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="15" data-suffix="+">0</span>
+            <span class="stat-label">Years of Clinical Excellence</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="48" data-suffix="hrs">0</span>
+            <span class="stat-label">Average Time to Admission</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="testimonials-container container">
+        <div style="text-align: center; margin-top: var(--space-3xl);">
+          <span class="section-label">RECOVERY STORIES</span>
+          <h2 class="section-title">Real People. Real Healing.</h2>
+          <p class="section-subtitle" style="margin: 0 auto var(--space-lg);">Names changed to protect privacy. Shared with permission.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <!-- Card 1 -->
+          <div class="card testimonial-card">
+            <span class="quote-mark">“</span>
+            <div class="stars">★★★★★</div>
+            <p class="quote-text">I came to Amani broken and hopeless. Eight weeks later, I left with tools, community, and a reason to live. My family has me back.</p>
+            <span class="attribution">— M.K., Residential Program Graduate</span>
+          </div>
+          <!-- Card 2 -->
+          <div class="card testimonial-card">
+            <span class="quote-mark">“</span>
+            <div class="stars">★★★★★</div>
+            <p class="quote-text">The dual diagnosis program finally explained why I'd been struggling for 20 years. For the first time, I had a real diagnosis and a real plan. I'm two years sober.</p>
+            <span class="attribution">— A.J., Dual Diagnosis Program</span>
+          </div>
+          <!-- Card 3 -->
+          <div class="card testimonial-card">
+            <span class="quote-mark">“</span>
+            <div class="stars">★★★★★</div>
+            <p class="quote-text">As a mother watching my son suffer, the family program gave me language, boundaries, and hope. We healed together — not apart.</p>
+            <span class="attribution">— Parent, Family Healing Program</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credentials -->
+      <div class="credentials-container container">
+        <div style="text-align: center; margin-top: var(--space-3xl);">
+          <span class="section-label">LICENSED & ACCREDITED</span>
+        </div>
+        <div class="credentials-badges">
+          <div class="credential-badge">🏛 Joint Commission Accredited</div>
+          <div class="credential-badge">📋 SAMHSA Certified</div>
+          <div class="credential-badge">🩺 Licensed by Ministry of Health</div>
+          <div class="credential-badge">🎓 Certified Clinical Staff</div>
+          <div class="credential-badge">🤝 NAMI Partner Organization</div>
+        </div>
+        <div class="partners-logos">
+          <div class="partner-placeholder">Partner Hospital</div>
+          <div class="partner-placeholder">University Medical Center</div>
+          <div class="partner-placeholder">Global Wellness Net</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" style="background-color: var(--ivory); padding: var(--space-3xl) 0;">
+      <div class="container">
+        <div style="text-align: center;">
+          <span class="section-label">THE PEOPLE BEHIND YOUR CARE</span>
+          <h2 class="section-title">Compassionate Experts, Dedicated to You</h2>
+          <p class="section-subtitle" style="margin: 0 auto var(--space-lg);">Our clinicians average 12+ years of specialized mental health experience.</p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Member 1 -->
+          <div class="card team-card">
+            <div class="team-photo" style="background: linear-gradient(135deg, var(--primary), var(--sage));">DK</div>
+            <h3>DR KAMUGISHA</h3>
+            <span class="team-title">Medical Doctor</span>
+            <div class="team-tags">
+              <span class="tag">Psychiatry</span>
+              <span class="tag">Mental Health</span>
+            </div>
+            <p class="team-bio-short">Dr. Kamugisha is a dedicated medical professional with extensive experience in psychiatric care and mental health wellness...</p>
+            <div style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--primary); font-weight: 600;">
+              📞 <a href="tel:0684796373" style="color: inherit; text-decoration: none;">0684796373</a>
+            </div>
+            <div class="team-bio-full">
+              <p>He specializes in holistic psychiatric treatment and has been a cornerstone of our medical team for many years.</p>
+              <ul>
+                <li>MD, Medical Doctor</li>
+                <li>Psychiatric Specialist</li>
+                <li>Clinical Care Expert</li>
+              </ul>
+            </div>
+            <button class="read-bio-btn">Read Full Bio →</button>
+          </div>
+          <!-- Member 2 -->
+          <div class="card team-card">
+            <div class="team-photo" style="background: linear-gradient(135deg, var(--sage), var(--sand));">DM</div>
+            <h3>DR MICHAEL</h3>
+            <span class="team-title">Medical Doctor</span>
+            <div class="team-tags">
+              <span class="tag">Clinical Medicine</span>
+              <span class="tag">Therapy</span>
+            </div>
+            <p class="team-bio-short">Dr. Michael focuses on clinical excellence and compassionate patient care, ensuring every individual receives personalized treatment...</p>
+            <div style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--primary); font-weight: 600;">
+              📞 <a href="tel:0684796373" style="color: inherit; text-decoration: none;">0684796373</a>
+            </div>
+            <div class="team-bio-full">
+              <p>His approach integrates modern medical practices with a deep understanding of patient psychology and recovery.</p>
+              <ul>
+                <li>MD, Medical Doctor</li>
+                <li>Clinical Excellence</li>
+                <li>Patient Advocate</li>
+              </ul>
+            </div>
+            <button class="read-bio-btn">Read Full Bio →</button>
+          </div>
+          <!-- Member 3 -->
+          <div class="card team-card">
+            <div class="team-photo" style="background: linear-gradient(135deg, var(--sand), var(--primary));">DW</div>
+            <h3>DR MWAIPOPO</h3>
+            <span class="team-title">Medical Doctor</span>
+            <div class="team-tags">
+              <span class="tag">Family Medicine</span>
+              <span class="tag">Recovery</span>
+            </div>
+            <p class="team-bio-short">Dr. Mwaipopo specializes in family-centered medical care and long-term recovery strategies for mental health patients...</p>
+            <div style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--primary); font-weight: 600;">
+              📞 <a href="tel:0684796373" style="color: inherit; text-decoration: none;">0684796373</a>
+            </div>
+            <div class="team-bio-full">
+              <p>She has been instrumental in developing our family support programs and ensuring comprehensive care for all residents.</p>
+              <ul>
+                <li>MD, Medical Doctor</li>
+                <li>Family Support Expert</li>
+                <li>Recovery Specialist</li>
+              </ul>
+            </div>
+            <button class="read-bio-btn">Read Full Bio →</button>
+          </div>
+          <!-- Member 4 -->
+          <div class="card team-card">
+            <div class="team-photo" style="background: linear-gradient(135deg, var(--primary), var(--gold));">MA</div>
+            <h3>DR MARIA</h3>
+            <span class="team-title">Medical Doctor</span>
+            <div class="team-tags">
+              <span class="tag">Internal Medicine</span>
+              <span class="tag">Wellness</span>
+            </div>
+            <p class="team-bio-short">Dr. Maria brings a wealth of knowledge in internal medicine and a passion for holistic wellness and preventative care...</p>
+            <div style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--primary); font-weight: 600;">
+              📞 <a href="tel:0684796373" style="color: inherit; text-decoration: none;">0684796373</a>
+            </div>
+            <div class="team-bio-full">
+              <p>She oversees the general health and wellness of our patients, ensuring a balanced approach to mental and physical recovery.</p>
+              <ul>
+                <li>MD, Medical Doctor</li>
+                <li>Wellness Advocate</li>
+                <li>Internal Medicine Specialist</li>
+              </ul>
+            </div>
+            <button class="read-bio-btn">Read Full Bio →</button>
+          </div>
+          <!-- Member 5 -->
+          <div class="card team-card">
+            <div class="team-photo" style="background: linear-gradient(135deg, var(--gold), var(--sage));">UM</div>
+            <h3>DR UMMY</h3>
+            <span class="team-title">Medical Doctor</span>
+            <div class="team-tags">
+              <span class="tag">Addiction Medicine</span>
+              <span class="tag">Detox</span>
+            </div>
+            <p class="team-bio-short">Dr. Ummy is an expert in addiction medicine, leading our detox programs with a focus on safety and compassionate recovery...</p>
+            <div style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--primary); font-weight: 600;">
+              📞 <a href="tel:0684796373" style="color: inherit; text-decoration: none;">0684796373</a>
+            </div>
+            <div class="team-bio-full">
+              <p>She ensures that every patient undergoing detox is supported medically and emotionally throughout the process.</p>
+              <ul>
+                <li>MD, Medical Doctor</li>
+                <li>Addiction Specialist</li>
+                <li>Detox Protocol Expert</li>
+              </ul>
+            </div>
+            <button class="read-bio-btn">Read Full Bio →</button>
+          </div>
+          <!-- Member 6 -->
+          <div class="card team-card">
+            <div class="team-photo" style="background: linear-gradient(135deg, var(--sage), var(--primary));">BA</div>
+            <h3>DR BANKANIE</h3>
+            <span class="team-title">Medical Doctor</span>
+            <div class="team-tags">
+              <span class="tag">General Practice</span>
+              <span class="tag">Patient Care</span>
+            </div>
+            <p class="team-bio-short">Dr. Bankanie provides comprehensive general medical care, focusing on the overall health and stability of our patients...</p>
+            <div style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--primary); font-weight: 600;">
+              📞 <a href="tel:0684796373" style="color: inherit; text-decoration: none;">0684796373</a>
+            </div>
+            <div class="team-bio-full">
+              <p>His dedication to patient care ensures that all medical needs are met with professionalism and empathy.</p>
+              <ul>
+                <li>MD, Medical Doctor</li>
+                <li>General Practitioner</li>
+                <li>Patient Care Director</li>
+              </ul>
+            </div>
+            <button class="read-bio-btn">Read Full Bio →</button>
+          </div>
+          <!-- Member 7 -->
+          <div class="card team-card">
+            <div class="team-photo" style="background: url('https://picsum.photos/seed/doctor-emmaculata/300/300') center/cover no-repeat; color: transparent;">EM</div>
+            <!-- Note to user: Replace the URL above with your uploaded photo filename, e.g., background: url('your-photo.jpg') -->
+            <h3>DR EMMACULATA</h3>
+            <span class="team-title">Medical Doctor</span>
+            <div class="team-tags">
+              <span class="tag">Clinical Care</span>
+              <span class="tag">Holistic Health</span>
+            </div>
+            <p class="team-bio-short">Dr. Emmaculata specializes in clinical care and holistic health, bringing a balanced perspective to mental health treatment...</p>
+            <div style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--primary); font-weight: 600;">
+              📞 <a href="tel:0684796373" style="color: inherit; text-decoration: none;">0684796373</a>
+            </div>
+            <div class="team-bio-full">
+              <p>She works closely with the entire medical team to ensure a seamless and high-quality care experience for every resident.</p>
+              <ul>
+                <li>MD, Medical Doctor</li>
+                <li>Holistic Health Expert</li>
+                <li>Clinical Care Specialist</li>
+              </ul>
+            </div>
+            <button class="read-bio-btn">Read Full Bio →</button>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: var(--space-2xl);">
+          <p>Want to speak with a clinician before committing?</p>
+          <a href="#contact" class="btn-primary" style="margin-top: var(--space-sm);">SCHEDULE A FREE CALL</a>
+        </div>
+      </div>
+    </section>
+    <!-- Insurance & Cost Section -->
+    <section id="insurance" style="padding: var(--space-3xl) 0;">
+      <!-- Part A: Hero Panel -->
+      <div class="insurance-hero" style="background: var(--primary); color: white; padding: var(--space-3xl) 0; text-align: center;">
+        <div class="container">
+          <h2 class="section-title" style="color: white; font-size: 2.4rem;">Don't Let Cost Stop You From Getting Help.</h2>
+          <p class="section-subtitle" style="color: var(--ivory); margin: 0 auto var(--space-lg);">We work with most major insurance providers. Let us verify your benefits — free, in minutes, with zero commitment.</p>
+          
+          <form id="insurance-form" class="insurance-inline-form">
+            <input type="text" name="firstName" placeholder="Your First Name" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <select name="provider" required>
+              <option value="" disabled selected>Your Insurance Provider</option>
+              <option value="NHIF (Tanzania)">NHIF (Tanzania)</option>
+              <option value="Aetna">Aetna</option>
+              <option value="BlueCross BlueShield">BlueCross BlueShield</option>
+              <option value="Cigna">Cigna</option>
+              <option value="Humana">Humana</option>
+              <option value="United Healthcare">United Healthcare</option>
+              <option value="Medicaid">Medicaid</option>
+              <option value="Medicare">Medicare</option>
+              <option value="Private Pay">Private Pay</option>
+              <option value="Other">Other</option>
+            </select>
+            <button type="submit" class="btn-primary btn-white">VERIFY MY INSURANCE FREE →</button>
+          </form>
+          <p style="font-size: 12px; color: var(--ivory); margin-top: var(--space-sm); opacity: 0.8;">🔒 100% confidential. We never share your information.</p>
+          <div id="insurance-success" style="display: none; margin-top: var(--space-md);">
+            <h3>✅ Thank you, <span id="user-name"></span>!</h3>
+            <p>An insurance specialist will call you within 15 minutes during business hours. Need immediate help? Call <a href="tel:0684796373" style="color: var(--gold); font-weight: 700;">0684796373</a> now.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Logos Grid -->
+      <div class="container" style="margin-top: var(--space-3xl); text-align: center;">
+        <span class="section-label">ACCEPTED INSURANCE PLANS</span>
+        <div class="insurance-logos">
+          <a href="https://www.nhif.or.tz/" target="_blank" class="insurance-pill" style="text-decoration: none; display: inline-block; transition: transform 0.2s ease; border: 2px solid var(--primary);">NHIF (Tanzania)</a>
+          <div class="insurance-pill">Aetna</div>
+          <div class="insurance-pill">BlueCross</div>
+          <div class="insurance-pill">Cigna</div>
+          <div class="insurance-pill">Humana</div>
+          <div class="insurance-pill">United</div>
+          <div class="insurance-pill">Tricare</div>
+          <div class="insurance-pill">Medicaid</div>
+          <div class="insurance-pill">Medicare</div>
+        </div>
+        <p style="margin-top: var(--space-md); font-size: 0.9rem;">Don't see yours? <a href="tel:0684796373" style="color: var(--primary); font-weight: 600;">Call us — we may still be able to help.</a></p>
+      </div>
+
+      <!-- Part C: Accordion -->
+      <div class="container" style="margin-top: var(--space-3xl);">
+        <h2 class="section-title" style="text-align: center;">Flexible Payment Options</h2>
+        <div class="accordion-container">
+          <!-- Item 1 -->
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Using Insurance</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="accordion-content">
+              <p>Most clients pay little to nothing out of pocket when using in-network insurance. We handle all prior authorization and paperwork on your behalf. Your deductible and copay will be clearly explained before admission.</p>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Private Pay & Self-Pay</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="accordion-content">
+              <p>We offer competitive private-pay rates and flexible payment plans. Our financial counselors will work with your budget to build a plan that doesn't add financial stress to your recovery.</p>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="accordion-item">
+            <button class="accordion-header">
+              <span>Scholarships & Financial Assistance</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="accordion-content">
+              <p>Amani Health Center maintains a limited number of scholarship beds for individuals who demonstrate financial need. Ask our admissions team about current availability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #E8F4F5; padding: var(--space-3xl) 0;">
+      <div class="container contact-grid">
+        <!-- Left Column -->
+        <div class="contact-info">
+          <span class="section-label">REACH OUT TODAY</span>
+          <h2 class="section-title">Take the First Step. We're Ready.</h2>
+          <p class="section-subtitle">You don't have to have all the answers to make this call. You just have to be ready for something different. We'll figure out the rest together.</p>
+          
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="icon">📞</span>
+              <div>
+                <strong>Phone:</strong>
+                <a href="tel:0684796373">0684796373</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="icon">💬</span>
+              <div>
+                <strong>WhatsApp:</strong>
+                <a href="https://wa.me/255684796373">0684796373</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="icon">📧</span>
+              <div>
+                <strong>Email:</strong>
+                <a href="mailto:callyjum1230@gmail.com">callyjum1230@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="icon">📍</span>
+              <div>
+                <strong>Address:</strong>
+                <span>Tanzania, Dodoma, RQQ6+P7</span>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="icon">🕐</span>
+              <div>
+                <strong>Hours:</strong>
+                <span>Service is 24 Hours Available</span>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size: 13px; color: #666; margin-top: var(--space-lg);">All inquiries are completely confidential and protected under HIPAA. You will never be judged here.</p>
+          
+          <div class="map-container" style="margin-top: var(--space-lg); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <!-- High-Quality Location Visual (4K feel) -->
+            <div class="location-visual" style="height: 300px; position: relative; overflow: hidden;">
+              <img src="https://picsum.photos/seed/dodoma-city/1920/1080" alt="Dodoma, RQQ6+P7 Location" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9);" referrerPolicy="no-referrer">
+              <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: var(--space-md); background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: white;">
+                <h4 style="margin: 0; font-size: 1.2rem;">Our Facility in Dodoma</h4>
+                <p style="margin: 0; font-size: 0.9rem; opacity: 0.9;">RQQ6+P7, Dodoma, Tanzania</p>
+              </div>
+            </div>
+            <!-- Interactive Google Map -->
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.654321!2d35.7419!3d-6.1722!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNiwxNycyMi4wIlMgMzXCsDQ0JzMwLjgiRQ!5e0!3m2!1sen!2stz!4v1620000000000!5m2!1sen!2stz&q=RQQ6%2BP7+Dodoma" 
+              width="100%" 
+              height="400" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="contact-form-container">
+          <div class="card">
+            <h3>Request a Free Consultation</h3>
+            <p style="font-size: 14px; color: #666; margin-bottom: var(--space-md);">Typically responded to within 1 hour.</p>
+            
+              <form id="intake-form">
+                <div class="form-group">
+                  <input type="text" id="full-name" name="fullName" placeholder=" " required>
+                  <label for="full-name">Full Name</label>
+                  <span class="valid-icon">✓</span>
+                  <div class="validation-msg">Name must be at least 2 characters.</div>
+                </div>
+                <div class="form-group">
+                  <input type="tel" id="phone-number" name="phone" placeholder=" " required>
+                  <label for="phone-number">Phone Number</label>
+                  <span class="valid-icon">✓</span>
+                  <div class="validation-msg">Please enter a valid numeric phone number.</div>
+                </div>
+                <div class="form-group">
+                  <input type="email" id="email-address" name="email" placeholder=" " required>
+                  <label for="email-address">Email Address</label>
+                  <span class="valid-icon">✓</span>
+                  <div class="validation-msg">Please enter a valid email address.</div>
+                </div>
+              
+              <div class="form-radio-group">
+                <p>Who needs help?</p>
+                <div class="radio-pills">
+                  <input type="radio" id="help-myself" name="who" value="Myself" checked>
+                  <label for="help-myself">Myself</label>
+                  <input type="radio" id="help-loved" name="who" value="A Loved One">
+                  <label for="help-loved">A Loved One</label>
+                  <input type="radio" id="help-unsure" name="who" value="Not Sure">
+                  <label for="help-unsure">Not Sure</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <select name="concern" required>
+                  <option value="" disabled selected>Primary Concern</option>
+                  <option>Depression</option>
+                  <option>Anxiety</option>
+                  <option>Trauma/PTSD</option>
+                  <option>Addiction</option>
+                  <option>Dual Diagnosis</option>
+                  <option>Family Support</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <select name="timeline" required>
+                  <option value="" disabled selected>How soon do you need help?</option>
+                  <option>Immediately</option>
+                  <option>Within a week</option>
+                  <option>Within a month</option>
+                  <option>Just exploring</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <textarea name="message" rows="4" placeholder="Share anything that would help us prepare for your call. No detail is too small."></textarea>
+              </div>
+
+              <div class="form-checkbox">
+                <input type="checkbox" id="agree" required>
+                <label for="agree">I agree to be contacted by Amani Health Center regarding my inquiry. I understand this is confidential.</label>
+                <div class="validation-msg">You must agree to the terms to continue.</div>
+              </div>
+
+              <div class="trust-seal-row">
+                <div class="hipaa-badge">🛡️ HIPAA COMPLIANT</div>
+                <span>SSL Encrypted 🔒</span>
+                <span>No Spam ✓</span>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width: 100%; margin-top: var(--space-md);">SEND MY REQUEST →</button>
+            </form>
+
+            <div id="form-success" style="display: none; text-align: center; padding: var(--space-xl) 0;">
+              <h2 style="font-size: 3rem;">💚</h2>
+              <h3>Thank You, <span id="success-name"></span>!</h3>
+              <p>We've received your request and someone from our admissions team will contact you within the hour. If you need immediate help: Call <a href="tel:0684796373" style="color: var(--primary); font-weight: 700;">0684796373</a> now.</p>
+              <button onclick="location.reload()" class="btn-secondary" style="margin-top: var(--space-md);">Return to Homepage</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      /* Section Specific Styles */
+      .process-timeline { position: relative; margin-top: var(--space-3xl); }
+      .timeline-line { position: absolute; top: 24px; left: 0; width: 100%; height: 2px; background: var(--primary); z-index: 0; }
+      .process-steps { display: flex; justify-content: space-between; position: relative; z-index: 1; }
+      .process-step { flex: 1; text-align: center; padding: 0 var(--space-sm); opacity: 0; }
+      .step-number { width: 48px; height: 48px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; margin: 0 auto var(--space-md); cursor: pointer; transition: transform 0.3s; }
+      .step-number:hover { transform: scale(1.1); }
+      .step-content h3 { font-family: var(--f-display); font-size: 1.3rem; margin-bottom: var(--space-xs); }
+      .step-content p { font-size: 0.9rem; color: #555; }
+      .step-accordion { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; text-align: left; background: white; border-radius: var(--radius-md); margin-top: var(--space-sm); }
+      .step-accordion.active { max-height: 200px; padding: var(--space-md); box-shadow: var(--shadow-soft); }
+      .reassurance-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-top: var(--space-3xl); background: var(--ivory); padding: var(--space-xl); border-radius: var(--radius-lg); }
+      .reassurance-col { text-align: center; }
+      .reassurance-col .icon { font-size: 2rem; color: var(--gold); display: block; margin-bottom: var(--space-xs); }
+      .reassurance-col h4 { font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; margin-bottom: var(--space-xs); }
+      .reassurance-col p { font-size: 0.85rem; color: #777; }
+
+      .stats-strip { background: var(--primary); color: white; padding: var(--space-2xl) 0; }
+      .stats-container { display: flex; justify-content: space-between; text-align: center; }
+      .stat-item { flex: 1; }
+      .stat-number { font-family: var(--f-display); font-weight: 700; font-size: 3.5rem; display: block; line-height: 1; }
+      .stat-label { font-family: var(--f-body); font-weight: 300; font-size: 0.9rem; color: var(--ivory); text-transform: uppercase; letter-spacing: 0.05em; }
+      .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-top: var(--space-2xl); }
+      .testimonial-card { position: relative; border-left: 4px solid var(--gold); padding-top: var(--space-2xl); }
+      .quote-mark { position: absolute; top: -10px; left: 10px; font-family: var(--f-display); font-size: 5rem; color: var(--primary); opacity: 0.2; }
+      .stars { color: var(--gold); margin-bottom: var(--space-sm); font-size: 0.8rem; }
+      .quote-text { font-style: italic; margin-bottom: var(--space-md); font-size: 1.05rem; }
+      .attribution { font-weight: 600; font-size: 0.85rem; color: #888; }
+      .credentials-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-xl); }
+      .credential-badge { background: white; padding: 0.6rem 1.2rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-soft); font-size: 0.85rem; font-weight: 600; }
+      .partners-logos { display: flex; justify-content: center; gap: var(--space-xl); margin-top: var(--space-xl); opacity: 0.5; }
+      .partner-placeholder { font-weight: 700; color: #999; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.1em; }
+
+      .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-top: var(--space-2xl); }
+      .team-card { text-align: center; }
+      .team-card:hover .team-photo { transform: scale(1.05); }
+      .team-photo { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto var(--space-md); display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 2.5rem; color: white; transition: transform 0.3s; }
+      .team-card h3 { font-family: var(--f-display); font-size: 1.4rem; margin-bottom: 5px; }
+      .team-title { color: var(--primary); font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: var(--space-sm); }
+      .team-tags { display: flex; justify-content: center; gap: 5px; margin-bottom: var(--space-md); }
+      .team-tags .tag { background: var(--sage); color: var(--ivory); font-size: 11px; padding: 2px 8px; border-radius: var(--radius-pill); }
+      .team-bio-short { font-size: 14px; color: #777; margin-bottom: var(--space-sm); }
+      .team-bio-full { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; text-align: left; font-size: 14px; color: #555; }
+      .team-bio-full.active { max-height: 300px; margin-bottom: var(--space-md); }
+      .team-bio-full ul { margin-top: 10px; padding-left: 20px; }
+      .read-bio-btn { background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; font-size: 14px; }
+
+      .insurance-inline-form { display: flex; gap: var(--space-sm); justify-content: center; margin-top: var(--space-lg); flex-wrap: wrap; }
+      .insurance-inline-form input, .insurance-inline-form select { padding: 0.8rem 1.2rem; border-radius: var(--radius-pill); border: none; font-family: var(--f-body); min-width: 200px; }
+      .insurance-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin-top: var(--space-lg); }
+      .insurance-pill { background: white; padding: 0.8rem 1.5rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-soft); font-weight: 700; color: var(--charcoal); min-width: 160px; }
+      a.insurance-pill:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); background: var(--ivory); }
+      .accordion-container { max-width: 800px; margin: 0 auto; }
+      .accordion-item { background: white; border-radius: var(--radius-md); margin-bottom: var(--space-sm); border-left: 4px solid var(--primary); overflow: hidden; }
+      .accordion-header { width: 100%; padding: var(--space-md); display: flex; justify-content: space-between; align-items: center; background: none; border: none; font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; cursor: pointer; text-align: left; }
+      .accordion-header .arrow { transition: transform 0.3s; font-size: 0.8rem; }
+      .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 var(--space-md); }
+      .accordion-item.active .accordion-content { max-height: 200px; padding-bottom: var(--space-md); }
+      .accordion-item.active .accordion-header .arrow { transform: rotate(180deg); }
+
+      .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3xl); }
+      .contact-details { margin-top: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md); }
+      .contact-row { display: flex; gap: var(--space-md); align-items: flex-start; }
+      .contact-row .icon { font-size: 1.5rem; }
+      .contact-row a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .map-placeholder { background: #ddd; height: 300px; border-radius: var(--radius-lg); margin-top: var(--space-xl); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; color: #666; }
+      .map-pin { font-size: 3rem; color: var(--primary); }
+      
+      .form-group { position: relative; margin-bottom: var(--space-md); }
+      .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 1.2rem 1rem 0.5rem; border: 1px solid #ddd; border-radius: var(--radius-md); font-family: var(--f-body); font-size: 1rem; background: white; transition: border-color 0.2s; }
+      .form-group label { position: absolute; top: 1rem; left: 1rem; color: #999; transition: all 0.2s; pointer-events: none; }
+      .form-group input:focus + label, .form-group input:not(:placeholder-shown) + label { top: 0.3rem; left: 1rem; font-size: 0.75rem; color: var(--primary); font-weight: 600; }
+      
+      /* Validation Styles */
+      .form-group.invalid input, .form-group.invalid select, .form-group.invalid textarea { border-color: var(--crisis); background-color: #fff8f8; }
+      .form-group.valid input, .form-group.valid select, .form-group.valid textarea { border-color: var(--sage); }
+      .validation-msg { font-size: 11px; margin-top: 4px; color: var(--crisis); display: none; font-weight: 600; }
+      .form-group.invalid .validation-msg, .form-checkbox.invalid .validation-msg { display: block; }
+      .valid-icon { position: absolute; right: 1rem; top: 1.1rem; color: var(--sage); font-weight: bold; display: none; }
+      .form-group.valid .valid-icon { display: block; }
+      .form-checkbox.invalid label { color: var(--crisis); font-weight: 600; }
+      .form-radio-group { margin-bottom: var(--space-md); }
+      .radio-pills { display: flex; gap: 5px; margin-top: 5px; }
+      .radio-pills input { display: none; }
+      .radio-pills label { flex: 1; padding: 8px; text-align: center; border: 1px solid #ddd; border-radius: var(--radius-pill); cursor: pointer; font-size: 13px; transition: all 0.2s; }
+      .radio-pills input:checked + label { background: var(--primary); color: white; border-color: var(--primary); }
+      .form-checkbox { display: flex; gap: 10px; font-size: 12px; color: #666; align-items: flex-start; }
+      .form-checkbox input { margin-top: 3px; }
+      .trust-seal-row { display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-md); font-size: 11px; color: #999; }
+      .hipaa-badge { background: var(--primary); color: white; padding: 2px 8px; border-radius: var(--radius-pill); font-weight: 700; }
+
+      @media (max-width: 1024px) {
+        .process-steps { flex-direction: column; gap: var(--space-xl); }
+        .timeline-line { display: none; }
+        .process-step { text-align: left; display: flex; gap: var(--space-md); }
+        .step-number { margin: 0; flex-shrink: 0; }
+        .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+        .team-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 768px) {
+        .stats-container { flex-direction: column; gap: var(--space-lg); }
+        .testimonials-grid { grid-template-columns: 1fr; }
+        .team-grid { grid-template-columns: 1fr; }
+        .reassurance-strip { grid-template-columns: 1fr; }
+        .contact-grid { grid-template-columns: 1fr; }
+        .insurance-inline-form { flex-direction: column; }
+        .insurance-inline-form input, .insurance-inline-form select { width: 100%; }
+      }
+    </style>
+  </main>
+
+  <!-- Mobile Sticky CTA -->
+  <div id="mobile-sticky-cta">
+    <a href="tel:0684796373" class="mobile-cta-btn call">📞 CALL NOW</a>
+    <a href="#contact" class="mobile-cta-btn help">💬 GET HELP</a>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background: var(--charcoal); color: var(--ivory); padding: var(--space-3xl) 0 var(--space-lg);">
+    <div class="container footer-grid">
+      <div class="footer-col brand">
+        <div class="nav-logo">
+          <span class="brand-name" style="color: var(--primary);">Amani</span>
+          <span class="brand-sub" style="color: var(--ivory);">Health Center</span>
+        </div>
+        <p style="margin-top: var(--space-md); font-size: 13px; opacity: 0.7;">Compassionate, evidence-based mental health treatment for individuals and families seeking lasting peace and recovery.</p>
+        <div class="footer-socials">
+          <a href="#contact">📘 Facebook</a>
+          <a href="https://www.instagram.com/amanihealthcentre/" target="_blank">📸 Instagram</a>
+          <a href="#contact">🐦 Twitter</a>
+          <a href="#contact">▶️ YouTube</a>
+          <a href="https://wa.me/255684796373">💬 WhatsApp</a>
+        </div>
+        <div class="footer-badges">
+          <span>SAMHSA</span>
+          <span>Joint Commission</span>
+          <span>HIPAA</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">PROGRAMS</span>
+        <ul class="footer-links">
+          <li><a href="#programs">Residential Treatment</a></li>
+          <li><a href="#programs">Outpatient Programs</a></li>
+          <li><a href="#programs">Dual Diagnosis</a></li>
+          <li><a href="#programs">Trauma Recovery</a></li>
+          <li><a href="#programs">Family Program</a></li>
+          <li><a href="#programs">Aftercare & Alumni</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">ABOUT</span>
+        <ul class="footer-links">
+          <li><a href="#hero">Our Story</a></li>
+          <li><a href="#team">Meet the Team</a></li>
+          <li><a href="#programs">Our Approach</a></li>
+          <li><a href="#trust">Accreditations</a></li>
+          <li><a href="#contact">Careers</a></li>
+          <li><a href="#contact">Press & Media</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">RESOURCES</span>
+        <ul class="footer-links">
+          <li><a href="#contact">Mental Health Blog</a></li>
+          <li><a href="#hero">Crisis Resources</a></li>
+          <li><a href="#insurance">Insurance Guide</a></li>
+          <li><a href="#insurance">FAQs</a></li>
+          <li><a href="#programs">Family Education</a></li>
+          <li><a href="#contact">Community Events</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col get-help">
+        <span class="footer-heading" style="color: var(--crisis);">GET HELP</span>
+        <p style="font-size: 14px; margin-bottom: 5px;">24 Hours Available Crisis Line:</p>
+        <a href="tel:0684796373" style="font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; color: var(--primary); text-decoration: none;">0684796373</a>
+        <a href="tel:0684796373" class="btn-crisis" style="width: 100%; margin-top: var(--space-md); font-size: 14px;">📞 Call Now</a>
+        <a href="#contact" data-trigger="chat" class="btn-secondary" style="width: 100%; margin-top: var(--space-sm); font-size: 14px; color: var(--primary); border-color: var(--primary);">💬 Live Chat</a>
+        <p style="font-size: 11px; opacity: 0.6; margin-top: 10px;">All calls confidential. Real people, not bots.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <div class="bottom-row">
+        <div class="bottom-left">© 2025 Amani Health Center. All rights reserved.</div>
+        <div class="bottom-center">
+          <a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a> · <a href="#">Accessibility</a> · <a href="#">Sitemap</a>
+        </div>
+        <div class="bottom-right">Licensed by the Ministry of Health, Tanzania · Reg. No. MH-2009-0412</div>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; gap: var(--space-xl); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: var(--space-2xl); }
+    .footer-heading { display: block; font-weight: 700; color: var(--gold); font-size: 11px; letter-spacing: 0.12em; margin-bottom: var(--space-lg); }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: var(--ivory); text-decoration: none; font-size: 14px; opacity: 0.8; position: relative; }
+    .footer-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--primary); transition: width 0.2s; }
+    .footer-links a:hover { opacity: 1; color: var(--primary); }
+    .footer-links a:hover::after { width: 100%; }
+    .footer-socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--space-md); font-size: 12px; }
+    .footer-socials a { color: var(--ivory); text-decoration: none; opacity: 0.6; }
+    .footer-socials a:hover { color: var(--primary); opacity: 1; }
+    .footer-badges { display: flex; gap: 10px; margin-top: var(--space-md); }
+    .footer-badges span { font-size: 10px; border: 1px solid rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px; opacity: 0.5; }
+    .footer-bottom { padding-top: var(--space-lg); }
+    .bottom-row { display: flex; justify-content: space-between; font-size: 12px; color: #888; flex-wrap: wrap; gap: var(--space-md); }
+    .bottom-center a { color: inherit; text-decoration: none; }
+    .bottom-center a:hover { color: var(--ivory); }
+
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+  <style>
+    #back-to-top { position: fixed; bottom: 80px; right: 30px; width: 50px; height: 50px; background: var(--primary); color: white; border: none; border-radius: 50%; font-size: 20px; cursor: pointer; display: none; z-index: 998; box-shadow: var(--shadow-medium); transition: transform 0.3s; }
+    #back-to-top:hover { transform: translateY(-5px); }
+  </style>
+
+  <!-- Exit Intent Modal -->
+  <div id="exit-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close">✕</button>
+      <h2 style="font-family: var(--f-display); font-size: 2rem; margin-bottom: var(--space-sm);">Before You Go — You Deserve Support.</h2>
+      <p style="margin-bottom: var(--space-lg);">Many people visit our site multiple times before reaching out. We understand. But healing doesn't have to wait.</p>
+      <div style="display: flex; gap: var(--space-md); flex-direction: column;">
+        <a href="tel:0684796373" class="btn-crisis">CALL US NOW</a>
+        <button class="btn-secondary modal-close-btn">Take Me Back</button>
+      </div>
+    </div>
+  </div>
+  <style>
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 10000; display: none; align-items: center; justify-content: center; }
+    .modal-card { background: white; width: 90%; max-width: 500px; padding: var(--space-2xl); border-radius: var(--radius-lg); position: relative; text-align: center; }
+    .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 20px; cursor: pointer; }
+  </style>
+
+  <!-- Live Chat Widget -->
+  <div id="chat-widget">
+    <div id="chat-bubble">💬 <span class="chat-badge">1</span></div>
+    <div id="chat-panel">
+      <div class="chat-header">
+        <span>Chat with Admissions</span>
+        <button id="close-chat">✕</button>
+      </div>
+      <div class="chat-body">
+        <div class="chat-msg bot" id="bot-msg-1" style="display: none;">
+          Hi 👋 I'm Amina, from our admissions team. Are you looking for help for yourself or a loved one?
+        </div>
+        <div class="chat-options" id="chat-opts" style="display: none;">
+          <button class="chat-opt">Myself</button>
+          <button class="chat-opt">A Loved One</button>
+        </div>
+        <div class="chat-msg bot" id="bot-msg-2" style="display: none;">
+          We'd love to help. The fastest way to reach us is by phone: <a href="tel:0684796373">0684796373</a>, or fill out our short form below.
+          <br><br>
+          <a href="#contact" id="chat-form-link" style="color: var(--primary); font-weight: 700;">Fill Out Form →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    #chat-widget { position: fixed; bottom: 30px; left: 30px; z-index: 998; }
+    #chat-bubble { width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; box-shadow: var(--shadow-medium); position: relative; }
+    .chat-badge { position: absolute; top: 0; right: 0; background: var(--crisis); color: white; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+    #chat-panel { position: absolute; bottom: 80px; left: 0; width: 280px; height: 360px; background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-strong); display: none; flex-direction: column; overflow: hidden; transform: translateY(20px); transition: transform 0.3s; }
+    #chat-panel.active { display: flex; transform: translateY(0); }
+    .chat-header { background: var(--primary); color: white; padding: 15px; display: flex; justify-content: space-between; font-weight: 700; }
+    #close-chat { background: none; border: none; color: white; cursor: pointer; }
+    .chat-body { padding: 15px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+    .chat-msg { background: #f0f0f0; padding: 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; }
+    .chat-msg.bot { border-bottom-left-radius: 0; }
+    .chat-options { display: flex; gap: 5px; }
+    .chat-opt { flex: 1; padding: 8px; border: 1px solid var(--primary); border-radius: var(--radius-pill); background: white; color: var(--primary); font-size: 12px; cursor: pointer; transition: all 0.2s; }
+    .chat-opt:hover { background: var(--primary); color: white; }
+  </style>
+
+  <!-- Urgency Pop Notification -->
+  <div id="urgency-pop" class="card">
+    <span id="pop-content"></span>
+  </div>
+  <style>
+    #urgency-pop { position: fixed; bottom: 100px; left: 30px; width: 280px; padding: 15px; border-left: 4px solid var(--primary); z-index: 997; font-size: 14px; transform: translateX(-120%); transition: transform 0.5s; }
+    #urgency-pop.active { transform: translateX(0); }
+  </style>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/255684796373" class="whatsapp-float" target="_blank" aria-label="Chat with us on WhatsApp">
+    <span class="whatsapp-icon">💬</span>
+    <span class="whatsapp-text">WhatsApp Us</span>
+  </a>
+
+  <style>
+    .whatsapp-float {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      background-color: #25d366;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 999;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.05);
+      background-color: #128c7e;
+    }
+    .whatsapp-icon { font-size: 20px; }
+    .whatsapp-text { font-size: 14px; }
+
+    @media (max-width: 768px) {
+      .whatsapp-float {
+        bottom: 90px;
+        right: 20px;
+        padding: 10px 15px;
+      }
+      .whatsapp-text { display: none; }
+      .whatsapp-float { border-radius: 50%; width: 50px; height: 50px; justify-content: center; padding: 0; }
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Crisis Bar Logic
+      const crisisBar = document.getElementById('crisis-bar');
+      const closeCrisis = document.querySelector('.close-crisis');
+      
+      if (sessionStorage.getItem('crisis-dismissed')) {
+        crisisBar.style.display = 'none';
+        document.body.classList.remove('has-crisis-bar');
+      }
+
+      closeCrisis.addEventListener('click', () => {
+        crisisBar.style.display = 'none';
+        document.body.classList.remove('has-crisis-bar');
+        sessionStorage.setItem('crisis-dismissed', 'true');
+      });
+
+      // Nav Scroll Logic
+      const nav = document.getElementById('main-nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+
+        // Scroll Progress
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById('scroll-progress').style.width = scrolled + '%';
+      });
+
+      // Hamburger Logic
+      const hamburger = document.querySelector('.hamburger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-links a');
+
+      hamburger.addEventListener('click', () => {
+        const isActive = hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        hamburger.setAttribute('aria-expanded', isActive);
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          mobileMenu.classList.remove('active');
+          hamburger.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Smooth Scroll Offset
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (targetId === '#' || targetId === '') {
+            e.preventDefault();
+            return;
+          }
+          
+          // Check for chat trigger
+          if (this.hasAttribute('data-trigger') && this.getAttribute('data-trigger') === 'chat') {
+            e.preventDefault();
+            chatPanel.classList.add('active');
+            document.querySelector('.chat-badge').style.display = 'none';
+            // Trigger bot typing if not already shown
+            if (document.getElementById('bot-msg-1').style.display === 'none') {
+              setTimeout(() => {
+                document.getElementById('bot-msg-1').style.display = 'block';
+                setTimeout(() => {
+                  document.getElementById('chat-opts').style.display = 'flex';
+                }, 800);
+              }, 1000);
+            }
+            return;
+          }
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            const navHeight = nav.offsetHeight;
+            const crisisHeight = (crisisBar && crisisBar.offsetParent !== null) ? crisisBar.offsetHeight : 0;
+            const offsetPosition = targetElement.offsetTop - navHeight - crisisHeight;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Handle other placeholder links
+      document.querySelectorAll('a[href="#"]').forEach(link => {
+        link.addEventListener('click', (e) => e.preventDefault());
+      });
+
+      // Step Accordion - Make the whole step header clickable
+      document.querySelectorAll('.process-step').forEach(step => {
+        const trigger = step.querySelector('.step-number');
+        const title = step.querySelector('h3');
+        
+        [trigger, title].forEach(el => {
+          if (el) {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', () => {
+              const accordion = step.querySelector('.step-accordion');
+              const isActive = accordion.classList.contains('active');
+              
+              // Close others in this section
+              document.querySelectorAll('.step-accordion').forEach(acc => acc.classList.remove('active'));
+              
+              if (!isActive) {
+                accordion.classList.add('active');
+              }
+            });
+          }
+        });
+      });
+
+      // Team Bio Accordion
+      document.querySelectorAll('.read-bio-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bio = btn.previousElementSibling;
+          bio.classList.toggle('active');
+          btn.textContent = bio.classList.contains('active') ? 'Close Bio ↑' : 'Read Full Bio →';
+        });
+      });
+
+      // Program Details Toggle
+      document.querySelectorAll('.read-more-program').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const details = btn.previousElementSibling;
+          details.classList.toggle('active');
+          btn.textContent = details.classList.contains('active') ? 'Show Less ↑' : 'Read More →';
+        });
+      });
+
+      // Accordion Logic (General)
+      document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+          const item = header.parentElement;
+          const isActive = item.classList.contains('active');
+          
+          document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+          if (!isActive) item.classList.add('active');
+        });
+      });
+
+      // Insurance Form
+      const insForm = document.getElementById('insurance-form');
+      insForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = insForm.querySelector('button');
+        const formData = new FormData(insForm);
+        const name = formData.get('firstName');
+        const phone = formData.get('phone');
+        const provider = formData.get('provider');
+
+        btn.textContent = 'VERIFYING...';
+        btn.disabled = true;
+
+        // Construct WhatsApp message
+        const message = `Hello Amani Health Center, I would like to verify my insurance.\n\nName: ${name}\nPhone: ${phone}\nInsurance Provider: ${provider}`;
+        const whatsappUrl = `https://wa.me/255684796373?text=${encodeURIComponent(message)}`;
+
+        setTimeout(() => {
+          document.getElementById('user-name').textContent = name;
+          insForm.style.display = 'none';
+          document.getElementById('insurance-success').style.display = 'block';
+          
+          // Open WhatsApp after a short delay to show success message first
+          setTimeout(() => {
+            window.open(whatsappUrl, '_blank');
+          }, 1000);
+        }, 1500);
+      });
+
+      // Intake Form
+      const intakeForm = document.getElementById('intake-form');
+      intakeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = intakeForm.querySelector('button');
+        const formData = new FormData(intakeForm);
+        
+        const name = formData.get('fullName');
+        const phone = formData.get('phone');
+        const email = formData.get('email');
+        const who = formData.get('who');
+        const concern = formData.get('concern');
+        const timeline = formData.get('timeline');
+        const userMsg = formData.get('message');
+
+        btn.textContent = 'SENDING...';
+        btn.disabled = true;
+
+        // Construct WhatsApp message
+        const message = `Hello Amani Health Center, I am requesting a consultation.\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nWho needs help: ${who}\nPrimary Concern: ${concern}\nTimeline: ${timeline}\nMessage: ${userMsg}`;
+        const whatsappUrl = `https://wa.me/255684796373?text=${encodeURIComponent(message)}`;
+
+        setTimeout(() => {
+          document.getElementById('success-name').textContent = name;
+          intakeForm.style.display = 'none';
+          document.getElementById('form-success').style.display = 'block';
+
+          // Open WhatsApp after a short delay
+          setTimeout(() => {
+            window.open(whatsappUrl, '_blank');
+          }, 1000);
+        }, 1500);
+      });
+
+      // Back to Top
+      const btt = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) btt.style.display = 'block';
+        else btt.style.display = 'none';
+      });
+      btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Exit Intent
+      let exitShown = false;
+      document.addEventListener('mouseleave', (e) => {
+        if (e.clientY < 0 && !exitShown && !sessionStorage.getItem('exit-modal-shown')) {
+          document.getElementById('exit-modal').style.display = 'flex';
+          exitShown = true;
+          sessionStorage.setItem('exit-modal-shown', 'true');
+        }
+      });
+      document.querySelectorAll('.modal-close, .modal-close-btn').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById('exit-modal').style.display = 'none');
+      });
+
+      // Chat Widget Toggle
+      const chatBubble = document.getElementById('chat-bubble');
+      const chatPanel = document.getElementById('chat-panel');
+      const closeChat = document.getElementById('close-chat');
+      
+      chatBubble.addEventListener('click', () => {
+        const isOpen = chatPanel.classList.toggle('active');
+        if (isOpen) {
+          document.querySelector('.chat-badge').style.display = 'none';
+          // Simulate bot typing
+          if (document.getElementById('bot-msg-1').style.display === 'none') {
+            setTimeout(() => {
+              document.getElementById('bot-msg-1').style.display = 'block';
+              setTimeout(() => {
+                document.getElementById('chat-opts').style.display = 'flex';
+              }, 800);
+            }, 1000);
+          }
+        }
+      });
+      
+      closeChat.addEventListener('click', (e) => {
+        e.stopPropagation();
+        chatPanel.classList.remove('active');
+      });
+      
+      document.querySelectorAll('.chat-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          document.getElementById('chat-opts').style.display = 'none';
+          document.getElementById('bot-msg-2').style.display = 'block';
+        });
+      });
+      document.getElementById('chat-form-link').addEventListener('click', () => chatPanel.classList.remove('active'));
+
+      // Urgency Pop
+      const pops = [
+        "🟢 Juma from Dodoma just requested a consultation",
+        "🟢 A family in Arusha verified their insurance today",
+        "🟢 3 people are currently speaking with admissions",
+        "🟢 Mariam from Mwanza just started her recovery journey"
+      ];
+      let popIdx = 0;
+      const urgencyPop = document.getElementById('urgency-pop');
+      const popContent = document.getElementById('pop-content');
+
+      function showPop() {
+        popContent.textContent = pops[popIdx];
+        urgencyPop.classList.add('active');
+        setTimeout(() => {
+          urgencyPop.classList.remove('active');
+          popIdx = (popIdx + 1) % pops.length;
+        }, 6000);
+      }
+
+      setTimeout(() => {
+        showPop();
+        setInterval(showPop, 45000);
+      }, 20000);
+
+      // Intake Form Validation
+      intakeForm = document.getElementById('intake-form');
+      const fullName = document.getElementById('full-name');
+      const phoneNumber = document.getElementById('phone-number');
+      const emailAddress = document.getElementById('email-address');
+      const agreeCheckbox = document.getElementById('agree');
+
+      const validateField = (input, condition) => {
+        const group = input.closest('.form-group') || input.closest('.form-checkbox');
+        
+        // Skip empty check for checkboxes
+        if (input.type !== 'checkbox' && input.value.trim() === '') {
+          group.classList.remove('valid', 'invalid');
+          return false;
+        }
+
+        if (condition) {
+          group.classList.add('valid');
+          group.classList.remove('invalid');
+          return true;
+        } else {
+          group.classList.add('invalid');
+          group.classList.remove('valid');
+          return false;
+        }
+      };
+
+      fullName.addEventListener('input', () => {
+        validateField(fullName, fullName.value.trim().length >= 2);
+      });
+
+      phoneNumber.addEventListener('input', () => {
+        const val = phoneNumber.value.trim();
+        validateField(phoneNumber, /^\d+$/.test(val) && val.length >= 10 && val.length <= 15);
+      });
+
+      emailAddress.addEventListener('input', () => {
+        const val = emailAddress.value.trim();
+        validateField(emailAddress, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val));
+      });
+
+      agreeCheckbox.addEventListener('change', () => {
+        validateField(agreeCheckbox, agreeCheckbox.checked);
+      });
+
+      intakeForm.addEventListener('submit', (e) => {
+        const isNameValid = validateField(fullName, fullName.value.trim().length >= 2);
+        const isPhoneValid = validateField(phoneNumber, /^\d+$/.test(phoneNumber.value.trim()) && phoneNumber.value.trim().length >= 10);
+        const isEmailValid = validateField(emailAddress, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailAddress.value.trim()));
+        const isAgreeValid = agreeCheckbox.checked;
+
+        if (!isAgreeValid) {
+          agreeCheckbox.closest('.form-checkbox').classList.add('invalid');
+        }
+
+        if (!isNameValid || !isPhoneValid || !isEmailValid || !isAgreeValid) {
+          e.preventDefault();
+          alert('Please correct the errors in the form before submitting.');
+          return;
+        }
+
+        // Handle success (existing logic or placeholder)
+        e.preventDefault();
+        intakeForm.style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      });
+
+      // Stats Counter Animation
+      const statsNumbers = document.querySelectorAll('.stat-number');
+      const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            statsObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      statsNumbers.forEach(num => statsObserver.observe(num));
+
+      function animateCounter(el) {
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        let current = 0;
+        const duration = 2000;
+        const stepTime = Math.abs(Math.floor(duration / target));
+        
+        const timer = setInterval(() => {
+          current += Math.ceil(target / 100);
+          if (current >= target) {
+            el.textContent = target + suffix;
+            clearInterval(timer);
+          } else {
+            el.textContent = current + suffix;
+          }
+        }, 20);
+      }
+    });
+  </script>
+</body>
+</html>
